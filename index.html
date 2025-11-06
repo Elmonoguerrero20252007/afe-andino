@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Café Andino S.A.S.</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #faf7f0;
+    color: #000000;
+    margin: 20px;
+}
+h2 {
+    text-align: center;
+    color: #000000;
+}
+h3 {
+    color: #000000;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    border: 1px solid #c7ae8f;
+    padding: 8px;
+    text-align: center;
+}
+th {
+    background-color:  #c0a98d;
+    color: #000000;
+}
+tr:nth-child(even) {
+    background-color: #fcfcfc;
+}
+tr:hover {
+    background-color:  #000000;
+}
+.resumen {
+    margin-top: 20px;
+    background-color: #ffffff;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #000000;
+}
+.titulo {
+    text-align: center;
+    font-size: 18px;
+    color: #ff9b29;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<script>
+let supervisor = prompt("Ingrese el nombre del supervisor:");
+let tipoCafe = parseInt(prompt("Ingrese el tipo de café (1-Suave Tradicional, 2-Intenso, 3-Exportación, 4-Orgánico, 5-Premium Especial):"));
+
+let costoKilo;
+let nombreCafe;
+
+switch(tipoCafe) {
+    case 1:
+    costoKilo=8000;
+    nombreCafe="Suave Tradicional";
+    break;
+    case 2:
+    costoKilo=9000;
+    nombreCafe="Intenso";
+    break;
+    case 3:
+    costoKilo=12000;
+    nombreCafe="Exportación";
+    break;
+    case 4:
+    costoKilo=13500;
+    nombreCafe="Orgánico";
+    break;
+    case 5:
+    costoKilo=15000;
+    nombreCafe="Premium Especial";
+    break;
+    default:
+    costoKilo=0;
+    nombreCafe="Desconocido";
+}
+
+let totalKilos=0;
+let totalDefectuosos=0;
+let costoTotal=0;
+let contador=0;
+
+document.write("<h2>CAFÉ ANDINO S.A.S.</h2>");
+document.write("<h3>Supervisor: " +supervisor+ "</h3>");
+document.write("<p><b>Tipo de café:</b> " +nombreCafe+ "</p>");
+document.write("<table>");
+document.write("<tr><th>Lote</th><th>Kilos procesados</th><th>% Defectuosos</th><th>Calidad</th><th>Costo</th></tr>");
+
+let continuar;
+
+do{
+    contador++;
+    let kilos = parseFloat(prompt("Ingrese la cantidad de kilos procesados del lote "+contador+":"));
+    let porcentajeDef=parseFloat(prompt("Ingrese el porcentaje defectuoso del lote "+contador+":"));
+    let costo=kilos*costoKilo;
+    let calidad;
+
+    if (porcentajeDef<2) {
+        calidad="Calidad excelente";
+    } else if(porcentajeDef<5) {
+        calidad="Buena calidad";
+    } else if(porcentajeDef<8) {
+        calidad="Aceptable";
+    } else if(porcentajeDef<10){
+        calidad="Deficiente";
+    } else {
+        calidad="Rechazado";
+    }
+
+    totalKilos+=kilos;
+    totalDefectuosos+=(kilos*porcentajeDef/100);
+    costoTotal+=costo;
+
+    document.write("<tr>");
+    document.write("<td>" +contador+ "</td>");
+    document.write("<td>" +kilos+ " kg</td>");
+    document.write("<td>" +porcentajeDef + "%</td>");
+    document.write("<td>" +calidad+ "</td>");
+    document.write("<td>$" +costo+ "</td>");
+    document.write("</tr>");
+
+    continuar=prompt("¿Desea ingresar otro lote? (si/no):");
+}while(continuar.toLowerCase()=="si");
+
+document.write("</table>");
+
+let porcentajeTotalDef=(totalDefectuosos/totalKilos)*100;
+
+document.write("<div class='resumen'>");
+document.write("<p class='titulo'>Resumen de Producción</p>");
+document.write("<p><b>Total procesado:</b> " +totalKilos+ " kg</p>");
+document.write("<p><b>Total defectuoso:</b> " +totalDefectuosos.toFixed(1)+ " kg</p>");
+document.write("<p><b>Porcentaje total defectuoso:</b> " +porcentajeTotalDef.toFixed(1)+ "%</p>");
+document.write("<p><b>Costo total:</b> $" + costoTotal+ "</p>");
+document.write("</div>");
+</script>
+
+</body>
+</html>
